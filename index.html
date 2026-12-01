@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code & Systems | Автоматизація та цифрові продукти</title>
+    
+    <!-- SEO та соціальні мережі -->
+    <meta name="description" content="Станіслав — розробник цифрових продуктів для агробізнесу. Автоматизація, e-commerce, AI-боти. Реальні результати: 400K+ грн з 6 соток.">
+    <meta property="og:title" content="Code & Systems | Автоматизація та цифрові продукти">
+    <meta property="og:description" content="Пишу код, який вирощує прибуток — від теплиці до веб-додатку.">
+    <meta property="og:type" content="website">
+    
+    <!-- Фавікон -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --bg-light: #141414;
+            --text-main: #e5e7eb;
+            --text-muted: #9ca3af;
+            --accent: #86efac;
+            --accent-secondary: #fef3c7;
+            --accent-deep: #22c55e;
+            --card-bg: rgba(20, 20, 20, 0.7);
+            --border: rgba(134, 239, 172, 0.15);
+            --glow: rgba(134, 239, 172, 0.35);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        html { 
+            scroll-padding-top: 90px; /* Фікс навігації не перекриває якорі */
+        }
+        @media (prefers-reduced-motion: no-preference) {
+            html { scroll-behavior: smooth; }
+        }
+        body {
+            background: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Повага до налаштувань доступності */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        .bg-orb {
+            position: fixed; border-radius: 50%; filter: blur(120px);
+            z-index: -1; opacity: 0.15;
+        }
+        .orb-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: var(--accent); }
+        .orb-2 { bottom: -10%; right: -10%; width: 600px; height: 600px; background: var(--accent-secondary); }
+
+        /* Навігація */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 8%; position: fixed; width: 100%; top: 0; z-index: 100;
+            backdrop-filter: blur(16px); background: rgba(10, 10, 10, 0.7);
+            border-bottom: 1px solid var(--border);
+        }
+        .logo { font-size: 1.4rem; font-weight: 800; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; }
+        .logo-icon { color: var(--accent); font-size: 1.6rem; }
+        .logo span { color: var(--accent-secondary); }
+        .nav-links a { color: var(--text-muted); text-decoration: none; margin-left: 2rem; font-size: 0.9rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--accent); }
+        .nav-cta { 
+            display: inline-block; padding: 0.6rem 1.2rem; margin-left: 2rem;
+            background: var(--accent); color: #052e16; text-decoration: none;
+            border-radius: 6px; font-weight: 700; font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        .nav-cta { border: 1px solid var(--accent); }
+        .nav-cta:hover { background: transparent; color: var(--accent); }
+
+        .burger {
+            display: none; flex-direction: column; gap: 5px;
+            background: none; border: none; cursor: pointer; padding: 6px; z-index: 120;
+        }
+        .burger span {
+            width: 24px; height: 2px; background: var(--text-main);
+            border-radius: 2px; transition: all 0.3s ease;
+        }
+        .burger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .burger.active span:nth-child(2) { opacity: 0; }
+        .burger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        /* Hero */
+        header {
+            min-height: 100vh; display: flex; flex-direction: column; justify-content: center;
+            padding: 120px 8% 60px; position: relative;
+        }
+        .badge {
+            display: inline-block; padding: 0.4rem 1rem; background: rgba(134, 239, 172, 0.08);
+            border: 1px solid var(--accent); color: var(--accent); border-radius: 50px;
+            font-size: 0.85rem; font-weight: 600; margin-bottom: 1.5rem; width: fit-content;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(134, 239, 172, 0.3); }
+            50% { box-shadow: 0 0 0 10px rgba(134, 239, 172, 0); }
+        }
+        header h1 {
+            font-size: clamp(2.5rem, 5vw, 4.2rem); line-height: 1.1; margin-bottom: 1.5rem;
+            max-width: 900px; font-weight: 800; letter-spacing: -1px;
+        }
+        header h1 span {
+            background: linear-gradient(90deg, var(--accent), var(--accent-secondary), var(--accent));
+            background-size: 200% auto;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            animation: gradientMove 4s linear infinite;
+        }
+        @keyframes gradientMove {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+        header p { font-size: 1.2rem; color: var(--text-muted); max-width: 700px; margin-bottom: 2.5rem; }
+        .cta-group { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex; align-items: center; gap: 8px; padding: 1rem 2rem;
+            background: var(--accent); color: #052e16; text-decoration: none; font-weight: 700;
+            border-radius: 8px; transition: all 0.3s; border: 1px solid var(--accent);
+            position: relative; overflow: hidden; cursor: pointer;
+        }
+        .btn:hover { background: transparent; color: var(--accent); box-shadow: 0 0 20px var(--glow); }
+        .btn-outline { background: transparent; color: var(--text-main); border: 1px solid var(--border); }
+        .btn-outline:hover { border-color: var(--accent-secondary); color: var(--accent-secondary); box-shadow: 0 0 20px rgba(254, 243, 199, 0.2); }
+
+        /* Статистика */
+        .stats {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem; padding: 5rem 8%;
+            background: linear-gradient(to bottom, var(--bg), var(--bg-light));
+            border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+            position: relative;
+        }
+        .stat-item {
+            text-align: center; padding: 2rem 1rem; border-radius: 16px;
+            background: rgba(255, 255, 255, 0.02); border: 1px solid transparent;
+            transition: all 0.4s ease; position: relative; overflow: hidden;
+        }
+        .stat-item::before {
+            content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+            width: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            transition: width 0.5s ease;
+        }
+        .stat-item:hover {
+            background: rgba(134, 239, 172, 0.03);
+            border-color: rgba(134, 239, 172, 0.15);
+            transform: translateY(-4px);
+        }
+        .stat-item:hover::before { width: 80%; }
+        .stat-number {
+            font-size: 3rem; font-weight: 800; color: var(--accent);
+            margin-bottom: 0.5rem; line-height: 1; transition: text-shadow 0.4s ease;
+        }
+        .stat-item:hover .stat-number { text-shadow: 0 0 20px var(--glow); }
+        .stat-number.infinity { color: var(--accent-secondary); }
+        .stat-item p { color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Портфоліо */
+        .portfolio { padding: 6rem 8%; }
+        .section-header { margin-bottom: 4rem; }
+        .section-header h2 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
+        .section-header p { color: var(--text-muted); max-width: 600px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+
+        /* Картки */
+        .card {
+            background: var(--card-bg); backdrop-filter: blur(12px);
+            border: 1px solid var(--border); border-radius: 16px; padding: 0;
+            text-decoration: none; color: var(--text-main);
+            transition: transform 0.3s ease, box-shadow 0.4s;
+            position: relative; overflow: hidden; display: flex; flex-direction: column;
+            height: 320px; transform-style: preserve-3d;
+        }
+        .card::before {
+            content: ''; position: absolute; inset: -2px; border-radius: 18px; z-index: -1;
+            background: conic-gradient(from var(--angle), transparent 0%, var(--accent) 25%, var(--accent-secondary) 50%, transparent 75%, transparent 100%);
+            opacity: 0; transition: opacity 0.4s; animation: rotateBorder 4s linear infinite;
+        }
+        .card:hover::before { opacity: 1; }
+        @property --angle { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+        @keyframes rotateBorder { to { --angle: 360deg; } }
+        .card:hover { box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 30px rgba(134, 239, 172, 0.15); }
+
+        .card-content {
+            padding: 2rem; display: flex; flex-direction: column;
+            height: 100%; justify-content: space-between; position: relative; z-index: 1;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .card h3 { font-size: 1.5rem; margin-bottom: 0.5rem; color: var(--text-main); }
+        .card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; flex-grow: 1; }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; }
+        .tag {
+            background: rgba(134, 239, 172, 0.1); color: var(--accent); padding: 0.3rem 0.8rem;
+            border-radius: 6px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+        }
+        .tag-alt { background: rgba(254, 243, 199, 0.1); color: var(--accent-secondary); }
+
+        .card-overlay {
+            position: absolute; inset: 0; z-index: 2;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: rgba(10, 10, 10, 0.85);
+            opacity: 0; transition: opacity 0.3s ease; border-radius: 16px;
+        }
+        .card-overlay-text {
+            font-size: 1.3rem; font-weight: 700; color: var(--accent);
+            text-transform: uppercase; letter-spacing: 2px;
+            display: flex; align-items: center; gap: 10px;
+            transform: translateY(10px); transition: transform 0.3s ease;
+        }
+        .card-overlay-sub {
+            color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;
+            transform: translateY(10px); transition: transform 0.3s ease;
+        }
+        .card:hover .card-content { opacity: 0; transform: scale(0.95); }
+        .card:hover .card-overlay { opacity: 1; }
+        .card:hover .card-overlay-text,
+        .card:hover .card-overlay-sub { transform: translateY(0); }
+
+        /* Про мене / Що ви отримаєте */
+        .about {
+            padding: 6rem 8%; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+            align-items: center; background: var(--bg-light); border-top: 1px solid var(--border);
+        }
+        .about h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        .about p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1rem; }
+        .about strong { color: var(--text-main); }
+        .tech-stack { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2rem; }
+        .tech-tag {
+            padding: 0.4rem 1rem; background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; color: var(--text-muted);
+            transition: all 0.3s;
+        }
+        .tech-tag:hover { border-color: var(--accent); color: var(--accent); }
+        .approach-box {
+            padding: 2rem; background: var(--bg); border-radius: 16px; border: 1px solid var(--border);
+            border-left: 4px solid var(--accent-secondary);
+        }
+        .approach-box h3 { color: var(--accent); margin-bottom: 1rem; }
+
+        /* Новий блок: Як я працюю */
+        .process { padding: 6rem 8%; background: var(--bg); }
+        .process-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .process-step {
+            padding: 2rem 1.5rem; border-radius: 16px; background: var(--card-bg);
+            border: 1px solid var(--border); position: relative; transition: all 0.3s;
+        }
+        .process-step:hover { border-color: var(--accent); transform: translateY(-4px); }
+        .process-num {
+            font-size: 3rem; font-weight: 800; color: var(--accent);
+            opacity: 0.3; position: absolute; top: 1rem; right: 1.5rem; line-height: 1;
+        }
+        .process-step h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--text-main); }
+        .process-step p { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* Новий блок: Соціальний доказ */
+        .testimonials { padding: 5rem 8%; background: var(--bg-light); border-top: 1px solid var(--border); }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
+        .testimonial {
+            padding: 2rem; border-radius: 16px; background: var(--card-bg);
+            border: 1px solid var(--border); position: relative;
+        }
+        .testimonial::before {
+            content: '"'; position: absolute; top: 0.5rem; left: 1rem;
+            font-size: 4rem; color: var(--accent); opacity: 0.2; line-height: 1;
+        }
+        .testimonial p { color: var(--text-main); font-style: italic; margin-bottom: 1rem; position: relative; z-index: 1; }
+        .testimonial-author { color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+
+        /* Контакти + форма */
+        .contact { padding: 6rem 8%; text-align: center; }
+        .contact h2 { font-size: 2.5rem; margin-bottom: 1rem; }
+        .contact p { color: var(--text-muted); margin-bottom: 2.5rem; }
+        .contact-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+        
+        .contact-form {
+            max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem;
+            text-align: left;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%; padding: 1rem; background: var(--card-bg);
+            border: 1px solid var(--border); border-radius: 8px;
+            color: var(--text-main); font-family: inherit; font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none; border-color: var(--accent);
+        }
+        .contact-form textarea { resize: vertical; min-height: 120px; }
+        .contact-form .btn { justify-content: center; }
+
+        /* Плаваюча CTA */
+        .floating-cta {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+            padding: 1rem 1.8rem; background: var(--accent); color: #052e16;
+            border-radius: 50px; font-weight: 700; text-decoration: none;
+            box-shadow: 0 10px 30px rgba(134, 239, 172, 0.3);
+            transition: all 0.3s; display: flex; align-items: center; gap: 8px;
+        }
+        .floating-cta:hover { transform: translateY(-3px); box-shadow: 0 15px 40px rgba(134, 239, 172, 0.5); }
+        .floating-cta.hidden { opacity: 0; pointer-events: none; transform: translateY(20px); }
+
+        /* Модальне вікно кейсу */
+        .modal-backdrop {
+            position: fixed; inset: 0; background: rgba(5, 8, 7, 0.84);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            display: flex; align-items: center; justify-content: center;
+            padding: 1.25rem; z-index: 300; opacity: 0; pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+        .modal {
+            background: #111412; border: 1px solid rgba(134, 239, 172, 0.35);
+            border-radius: 20px; max-width: 620px; width: 100%; max-height: 90vh;
+            overflow-y: auto; padding: 2.25rem; position: relative;
+            transform: translateY(18px) scale(0.97); transition: transform 0.25s ease;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(134, 239, 172, 0.12);
+        }
+        .modal-backdrop.open .modal { transform: translateY(0) scale(1); }
+        .modal-close {
+            position: absolute; top: 1.25rem; right: 1.25rem; width: 36px; height: 36px;
+            border-radius: 50%; border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05); color: var(--text-main);
+            font-size: 1.2rem; cursor: pointer; transition: all 0.2s ease;
+        }
+        .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+        .modal-kicker {
+            font-family: 'JetBrains Mono', monospace; font-size: 0.8rem;
+            color: var(--accent); margin-bottom: 0.4rem; letter-spacing: 0.08em;
+        }
+        .modal h3 { font-size: 1.65rem; margin-bottom: 1rem; color: var(--text-main); }
+        .modal-block {
+            margin-bottom: 0.9rem; padding: 0.95rem 1.1rem; border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+        }
+        .modal-block strong {
+            display: block; font-size: 0.78rem; text-transform: uppercase;
+            letter-spacing: 0.08em; color: var(--accent); margin-bottom: 0.3rem;
+        }
+        .modal-block p { color: var(--text-muted); font-size: 0.94rem; line-height: 1.6; }
+        .modal-screens {
+            margin-bottom: 1rem; padding: 0.95rem 1.1rem; border-radius: 14px;
+            background: rgba(134, 239, 172, 0.03); border: 1px dashed rgba(134, 239, 172, 0.3);
+        }
+        .modal-screens strong {
+            display: block; font-size: 0.78rem; text-transform: uppercase;
+            letter-spacing: 0.08em; color: var(--accent-secondary); margin-bottom: 0.6rem;
+        }
+        .screens-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.7rem;
+        }
+        .screen-thumb {
+            display: block; border-radius: 10px; overflow: hidden;
+            border: 1px solid var(--border); background: #0a0a0a; aspect-ratio: 16 / 10;
+        }
+        .screen-thumb img {
+            width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease;
+        }
+        .screen-thumb:hover img { transform: scale(1.04); }
+        .screen-placeholder { font-size: 0.83rem; color: var(--text-muted); }
+        .modal-actions {
+            display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem;
+        }
+        .modal-actions .btn { flex: 1 1 180px; justify-content: center; min-width: 170px; text-align: center; }
+
+        footer { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem; border-top: 1px solid var(--border); }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Адаптивність */
+        @media (max-width: 900px) { .about { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+            nav { padding: 1rem 5%; }
+            .burger { display: flex; }
+            .nav-links {
+                position: fixed; inset: 0; height: 100vh;
+                background: rgba(10, 10, 10, 0.97); backdrop-filter: blur(20px);
+                display: flex; flex-direction: column; align-items: center; justify-content: center;
+                gap: 1.75rem; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+            }
+            .nav-links.open { opacity: 1; pointer-events: auto; }
+            .nav-links a { margin-left: 0; font-size: 1.35rem; }
+            .nav-cta { display: none; }
+            header { padding: 120px 5% 60px; }
+            .portfolio, .contact, .about, .process, .testimonials { padding: 4rem 5%; }
+            .stats { padding: 3rem 5%; grid-template-columns: 1fr 1fr; }
+            header h1 { font-size: 2.2rem; }
+            .card { height: 280px; }
+            .stat-number { font-size: 2.2rem; }
+            .card .card-content { opacity: 1; }
+            .card .card-overlay { display: none; }
+            .card::after {
+                content: 'Натисніть, щоб відкрити →';
+                position: absolute; bottom: 0; left: 0; right: 0;
+                padding: 0.8rem; text-align: center;
+                background: rgba(134, 239, 172, 0.1);
+                color: var(--accent); font-size: 0.8rem; font-weight: 600;
+                border-top: 1px solid var(--border);
+            }
+            .card { padding-bottom: 40px; }
+            .floating-cta { bottom: 1rem; right: 1rem; padding: 0.8rem 1.2rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <nav aria-label="Головна навігація">
+        <div class="logo"><span class="logo-icon">🌱</span> CODE <span>&</span> SYSTEMS</div>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Меню">
+            <span></span><span></span><span></span>
+        </button>
+        <div class="nav-links" id="navLinks">
+            <a href="#work">Проєкти</a>
+            <a href="#about">Про мене</a>
+            <a href="#process">Процес</a>
+            <a href="#contact">Контакти</a>
+        </div>
+        <a href="#contact" class="nav-cta">Обговорити проєкт</a>
+    </nav>
+
+    <header>
+        <div class="badge reveal">🌱 Автоматизація з реальним результатом</div>
+        <h1 class="reveal">Пишу код, який <span>вирощує прибуток</span> — від теплиці до веб-додатку.</h1>
+        <p class="reveal">Я розробник-практик. Створюю цифрові продукти для агробізнесу та власних потреб. Мій підхід — це реальні гроші на рахунку та автоматизація, яка щодня економить мій час.</p>
+        <div class="cta-group reveal">
+            <a href="#work" class="btn magnetic">Дивитись проєкти &rarr;</a>
+            <a href="#contact" class="btn btn-outline magnetic">Зв'язатися</a>
+        </div>
+    </header>
+
+    <section class="stats" aria-label="Досягнення">
+        <div class="stat-item reveal">
+            <div class="stat-number" data-target="1" data-suffix="">0</div>
+            <p>Рік — і вже 3 запущені продукти</p>
+        </div>
+        <div class="stat-item reveal">
+            <div class="stat-number" data-target="3" data-suffix="">0</div>
+            <p>Власні продукти</p>
+        </div>
+        <div class="stat-item reveal">
+            <div class="stat-number" data-target="400" data-suffix="K+">0</div>
+            <p>ГРН з 6 соток (1 сезон)</p>
+        </div>
+        <div class="stat-item reveal">
+            <div class="stat-number infinity">∞</div>
+            <p>Автоматизованих процесів</p>
+        </div>
+    </section>
+
+    <section class="portfolio" id="work">
+        <div class="section-header reveal">
+            <h2>Мої продукти</h2>
+            <p> Це інструменти, які я створив і використовую щодня.</p>
+        </div>
+        <div class="grid">
+            
+            <a href="#work" class="card reveal tilt" data-case="greenpulse" aria-label="Переглянути проєкт GreenPulse">
+                <div class="card-content">
+                    <div>
+                        <h3>GreenPulse</h3>
+                        <p>SaaS та Telegram-бот для догляду за рослинами й управління теплицею: сценарії, фінанси з PDF-витягами та ШІ-агроном із доступом до даних.</p>
+                    </div>
+                    <div class="card-footer"><span class="tag">Власний продукт</span></div>
+                </div>
+                <div class="card-overlay">
+                    <div class="card-overlay-text">Детальніше про кейс &rarr;</div>
+                    <div class="card-overlay-sub">GreenPulse · SaaS & Bot</div>
+                </div>
+            </a>
+
+            <a href="#work" class="card reveal tilt" data-case="ecommerce" aria-label="Переглянути проєкт Квітуча Мрія та E-Commerce">
+                <div class="card-content">
+                    <div>
+                        <h3>Квітуча Мрія & E-Commerce</h3>
+                        <p>Магазин квітів із ШІ-консультантом по каталогу та e-commerce вітрина напівфабрикатів із розумною логістикою доставки Новою Поштою та по місту.</p>
+                    </div>
+                    <div class="card-footer"><span class="tag tag-alt">E-commerce & AI</span></div>
+                </div>
+                <div class="card-overlay">
+                    <div class="card-overlay-text">Детальніше про кейс &rarr;</div>
+                    <div class="card-overlay-sub">2 комерційні магазини</div>
+                </div>
+            </a>
+
+            <a href="#work" class="card reveal tilt" data-case="aibots" aria-label="Переглянути проєкт AI-Боти">
+                <div class="card-content">
+                    <div>
+                        <h3>AI-Боти</h3>
+                        <p>Бот-друкар персональних накладних із розпізнаванням скріншотів, автозаповненням таблиць та генерацією готових PDF-документів.</p>
+                    </div>
+                    <div class="card-footer"><span class="tag">AI & Автоматизація</span></div>
+                </div>
+                <div class="card-overlay">
+                    <div class="card-overlay-text">Детальніше про кейс &rarr;</div>
+                    <div class="card-overlay-sub">OCR · Таблиці · PDF</div>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Блок: Як ми працюємо -->
+    <section class="process" id="process">
+        <div class="section-header reveal">
+            <h2>Як ми працюємо</h2>
+            <p>Прозорий процес від першого повідомлення до запуску.</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-step reveal">
+                <div class="process-num">01</div>
+                <h3>Бриф</h3>
+                <p>Обговорюємо вашу задачу, цілі та очікування. Безкоштовно.</p>
+            </div>
+            <div class="process-step reveal">
+                <div class="process-num">02</div>
+                <h3>Оцінка</h3>
+                <p>Отримуєте чіткі терміни, вартість і план робіт.</p>
+            </div>
+            <div class="process-step reveal">
+                <div class="process-num">03</div>
+                <h3>Розробка</h3>
+                <p>Працюю з проміжними демо. Ви бачите прогрес щотижня.</p>
+            </div>
+            <div class="process-step reveal">
+                <div class="process-num">04</div>
+                <h3>Запуск</h3>
+                <p>Розгортання, тестування та підтримка після релізу.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Блок: Що ви отримаєте + соціальний доказ -->
+    <section class="about" id="about">
+        <div class="reveal">
+            <h2>Що ви отримаєте</h2>
+            <p><strong>Систему, яка працює 24/7</strong> — не просто сайт, а інструмент, що економить ваш час і приносить прибуток.</p>
+            <p>Я не беруся за проєкти без чіткої бізнес-мети. Спочатку — аналіз вашої ситуації, потім — код. Ви отримуєте рішення, яке вирішує саме вашу проблему.</p>
+            <div class="tech-stack">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">JavaScript / React</span>
+                <span class="tech-tag">Telegram Bot API</span>
+                <span class="tech-tag">DeepSeek API</span>
+                <span class="tech-tag">Автоматизація</span>
+            </div>
+        </div>
+        <div class="reveal">
+            <div class="approach-box">
+                <h3>💡 Мій підхід</h3>
+                <p style="font-size: 1rem; margin-bottom: 1rem;">Код — це інструмент. Мета — вирішити задачу. Я створюю рішення, які приносять користь, а не просто «файно виглядають».</p>
+                <p style="font-size: 0.9rem; color: var(--text-muted);">Від ідеї до запуску: аналіз, розробка, тестування,  впровадження та підтримка.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Соціальний доказ -->
+    <section class="testimonials">
+        <div class="section-header reveal">
+            <h2>Що кажуть користувачі</h2>
+            <p>Реальні відгуки від тих, хто вже користується продуктами.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial reveal">
+                <p>Безмежно вдячна за вашу титанічну працю!!!!!</p>
+                <div class="testimonial-author">— Клієнт магазину «Квітуча Мрія»</div>
+            </div>
+            <div class="testimonial reveal">
+                <p>Бот для накладних зекономив мені годину роботи щодня. Більше не треба вручну переносити дані.</p>
+                <div class="testimonial-author">— Власник агробізнесу</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакти + форма -->
+    <section class="contact" id="contact">
+        <h2 class="reveal">Давайте співпрацювати</h2>
+        <p class="reveal">Маєте ідею, яку треба автоматизувати? Або потребуєте e-commerce рішення? Пишіть.</p>
+        <div class="contact-buttons reveal">
+            <a href="mailto:frytrydo45@duck.com" class="btn magnetic">✉️ Email</a>
+            <a href="https://t.me/Shdow_Key" target="_blank" class="btn btn-outline magnetic">💬 Telegram</a>
+            <a href="https://t.me/kvitucha_mriya_info" target="_blank" class="btn btn-outline magnetic">🌺 Канал Квітуча Мрія</a>
+            <a href="https://github.com/StaDos" target="_blank" class="btn btn-outline magnetic">💻 GitHub</a>
+        </div>
+        
+        <form class="contact-form reveal" id="contactForm">
+            <input type="text" id="name" placeholder="Ваше ім'я" required>
+            <input type="email" id="email" placeholder="Ваш Email" required>
+            <textarea id="message" placeholder="Опишіть вашу задачу..." required></textarea>
+            <button type="submit" class="btn">Надіслати повідомлення &rarr;</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 Code & Systems. Створено з практичним досвідом та любов'ю до автоматизації.</p>
+    </footer>
+
+    <!-- Плаваюча CTA -->
+    <a href="#contact" class="floating-cta" id="floatingCta">💬 Обговорити проєкт</a>
+
+    <!-- Модальне вікно кейсів -->
+    <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal">
+            <button type="button" class="modal-close" id="closeModal" aria-label="Закрити">×</button>
+            <div class="modal-kicker" id="modalCategory">CASE STUDY</div>
+            <h3 id="modalTitle">Назва проєкту</h3>
+            <div class="modal-block">
+                <strong>Задача</strong>
+                <p id="modalTask"></p>
+            </div>
+            <div class="modal-block">
+                <strong>Рішення</strong>
+                <p id="modalSolution"></p>
+            </div>
+            <div class="modal-block">
+                <strong>Результат</strong>
+                <p id="modalResult"></p>
+            </div>
+            <div class="modal-screens">
+                <strong>Скріншоти роботи</strong>
+                <div class="screens-grid" id="modalScreensGrid"></div>
+            </div>
+            <div class="modal-actions">
+                <a href="#contact" class="btn" id="modalOrderBtn">Замовити схоже рішення &rarr;</a>
+                <div id="modalExtLinks" style="display: contents;"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Reveal on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Magnetic Buttons
+        document.querySelectorAll('.magnetic').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translate(0, 0)';
+            });
+        });
+
+        // 3D Tilt
+        document.querySelectorAll('.tilt').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -5;
+                const rotateY = ((x - centerX) / centerX) * 5;
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+
+        // Count-up
+        const statNumbers = document.querySelectorAll('.stat-number[data-target]');
+        const countUp = (el) => {
+            const target = parseInt(el.getAttribute('data-target'));
+            const suffix = el.getAttribute('data-suffix') || '';
+            const duration = 1500;
+            const startTime = performance.now();
+            const update = (currentTime) => {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 4);
+                el.textContent = Math.round(target * easeOut) + suffix;
+                if (progress < 1) requestAnimationFrame(update);
+                else el.textContent = target + suffix;
+            };
+            requestAnimationFrame(update);
+        };
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    countUp(entry.target);
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        statNumbers.forEach(num => statsObserver.observe(num));
+
+        // Плаваюча CTA: ховаємо, коли досягаємо контактів
+        const floatingCta = document.getElementById('floatingCta');
+        const contactSection = document.getElementById('contact');
+        const ctaObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) floatingCta.classList.add('hidden');
+                else floatingCta.classList.remove('hidden');
+            });
+        }, { threshold: 0.3 });
+        ctaObserver.observe(contactSection);
+
+        // Модальні вікна кейсів
+        const casesData = {
+            greenpulse: {
+                category: '01 / SAAS & TELEGRAM BOT',
+                title: 'GreenPulse — система управління теплицею та рослинами',
+                task: 'Об’єднати регулярний догляд за рослинами, контроль партій, фінансовий облік і підказки агронома в одному робочому інструменті.',
+                solution: 'Працюючий Telegram-бот + веб-дашборд (FastAPI + SQLite): індивідуальні сценарії вирощування та нагадування, облік доходів і витрат із формуванням PDF-витягів, а також ШІ-агроном, який бачить реальні дані користувача.',
+                result: 'Повний контроль над процесами й економікою вирощування без розрізнених блокнотів і таблиць.',
+                links: [
+                    { text: 'Відкрити GreenPulse бота ↗', url: 'https://t.me/protman34_bot' }
+                ],
+                screenshots: [
+                    'images/greenpulse01.png',
+                    'images/greenpulse02.png'
+                ]
+            },
+            ecommerce: {
+                category: '02 / E-COMMERCE & AI CONSULTANT',
+                title: 'Квітуча Мрія та E-Commerce вітрини',
+                task: 'Автоматизувати консультації покупців по живому асортименту квітів і прибрати плутанину з правилами доставки замороженої продукції.',
+                solution: '1) «Квітуча Мрія»: каталог зі статусами «Акція» та «Зараз цвіте», кошик, замовлення в Telegram-бот і вбудований ШІ-помічник, який підбирає рослини за кольором, наявністю та підказує догляд. 2) Магазин напівфабрикатів: фільтри та розумні підказки по логістиці (Нова Пошта, позиції «під замовлення» та графік розвозу по місту 2 рази на тиждень).',
+                result: '400K+ грн виручки за 1 сезон із 6 соток, швидкі відповіді клієнтам 24/7 та порядок у доставках.',
+                links: [
+                    { text: 'enyky-benyky.kropyvnytskyi.ua ↗', url: 'https://enyky-benyky.kropyvnytskyi.ua' },
+                    { text: '77.216.135.nip.io ↗', url: 'https://77.216.135.nip.io' }
+                ],
+                screenshots: [
+                    'images/flowers01.png',
+                    'images/flowers02.png',
+                    'images/enyky01.png',
+                    'images/enyky02.png',
+                    'images/enyky03.png',
+                    'images/enyky04.png'
+                ]
+            },
+            aibots: {
+                category: '03 / AI & АВТОМАТИЗАЦІЯ РУТИНИ',
+                title: 'AI-Боти: друкар накладних та розпізнавання скріншотів',
+                task: 'Прибрати щоденне ручне переписування даних покупців зі скріншотів у таблиці та підготовку документів на відправку.',
+                solution: 'Telegram-бот приймає скріншот, розпізнає потрібні реквізити, автоматично заносить їх у таблицю обліку та генерує готову персональну накладну у форматі PDF.',
+                result: 'Мінус година рутинної роботи щодня та відсутність механічних помилок при оформленні замовлень.',
+                linkText: 'Замовити бота під себе',
+                linkUrl: '',
+                screenshots: [
+                    'images/bots.png'
+                ]
+            }
+        };
+
+        const caseModal = document.getElementById('caseModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const modalOrderBtn = document.getElementById('modalOrderBtn');
+        const modalExtLinks = document.getElementById('modalExtLinks');
+
+        document.querySelectorAll('.card[data-case]').forEach(card => {
+            card.addEventListener('click', (e) => {
+                e.preventDefault();
+                const data = casesData[card.dataset.case];
+                if (!data) return;
+
+                document.getElementById('modalCategory').textContent = data.category;
+                document.getElementById('modalTitle').textContent = data.title;
+                document.getElementById('modalTask').textContent = data.task;
+                document.getElementById('modalSolution').textContent = data.solution;
+                document.getElementById('modalResult').textContent = data.result;
+
+                modalExtLinks.innerHTML = '';
+                if (Array.isArray(data.links) && data.links.length > 0) {
+                    data.links.forEach(item => {
+                        const a = document.createElement('a');
+                        a.href = item.url;
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                        a.className = 'btn btn-outline';
+                        a.textContent = item.text;
+                        modalExtLinks.appendChild(a);
+                    });
+                }
+
+                const screensGrid = document.getElementById('modalScreensGrid');
+                screensGrid.innerHTML = '';
+                if (data.screenshots && data.screenshots.length > 0) {
+                    data.screenshots.forEach((src, i) => {
+                        const a = document.createElement('a');
+                        a.href = src;
+                        a.target = '_blank';
+                        a.rel = 'noopener';
+                        a.className = 'screen-thumb';
+                        const img = document.createElement('img');
+                        img.src = src;
+                        img.alt = `${data.title} — скріншот ${i + 1}`;
+                        a.appendChild(img);
+                        screensGrid.appendChild(a);
+                    });
+                } else {
+                    const p = document.createElement('p');
+                    p.className = 'screen-placeholder';
+                    p.textContent = 'Скріншоти можна додати у масив screenshots у коді (наприклад: "img/greenpulse-1.png").';
+                    screensGrid.appendChild(p);
+                }
+
+                caseModal.classList.add('open');
+            });
+        });
+
+        const closeCaseModal = () => caseModal.classList.remove('open');
+        closeModalBtn.addEventListener('click', closeCaseModal);
+        modalOrderBtn.addEventListener('click', closeCaseModal);
+        caseModal.addEventListener('click', (e) => {
+            if (e.target === caseModal) closeCaseModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeCaseModal();
+        });
+
+        // Мобільне меню
+        const burgerBtn = document.getElementById('burgerBtn');
+        const navLinks = document.getElementById('navLinks');
+        burgerBtn.addEventListener('click', () => {
+            burgerBtn.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                burgerBtn.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Форма зв'язку (mailto)
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            const subject = encodeURIComponent(`Новий запит від ${name}`);
+            const body = encodeURIComponent(`Ім'я: ${name}\nEmail: ${email}\n\nПовідомлення:\n${message}`);
+            window.location.href = `mailto:frytrydo45@duck.com?subject=${subject}&body=${body}`;
+        });
+    </script>
+</body>
+</html>
